@@ -1,0 +1,202 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-content: space-around;
+  position: fixed;
+  width: 100%;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  height: 80px;
+  background-color: #0c0c0cc4;
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  animation: tepadan 2s ease 2s forwards;
+  z-index: 999999;
+
+  @keyframes tepadan {
+    0% {
+      opacity: 0; // 5 sekundgacha butunlay yashirin
+      transform: translateY(-100px);
+    }
+
+    100% {
+      opacity: 1; // 5 sekunddan keyin ko‘rinib boshlaydi
+      transform: translateY(0);
+    }
+
+  }
+
+  .logo_infinte {
+    letter-spacing: 0.5px;
+    font-size: 18px;
+
+    h1 {
+      color: #2D6AAB;
+
+      span {
+        color: white;
+      }
+    }
+  }
+
+  .nav_menu {
+    display: flex;
+    gap: 25px;
+    backdrop-filter: blur(20px);
+    a {
+      color: white;
+    }
+  }
+
+  .language {
+    border-radius: 15px;
+    p {
+  position: relative;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  padding-bottom: 2px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+
+  span {
+    color: #2D6AAB;
+    transition: color 0.3s ease;
+  }
+
+  
+  &:hover {
+    border-bottom: 1px solid #2D6AAB;
+  }
+}
+    section {
+      border-radius: 15px;
+      padding: 5px;
+      border: 1px solid #2D6AAB8A;
+
+      select {
+        background-color: transparent;
+        // width: 80px;
+        color: white;
+        border: none;
+        height: 30px;
+
+        option {
+          background-color: transparent;
+        }
+      }
+    }
+  }
+
+}
+
+/* Responsive styles */
+@media (max-width: 1024px) {
+  .nav {
+    padding: 0 30px;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav {
+    height: 60px;
+    padding: 0 20px;
+
+    .logo_infinte {
+      font-size: 16px;
+    }
+
+    .nav_menu {
+      gap: 20px;
+
+      a {
+        font-size: 20px;
+      }
+    }
+
+    .language {
+      p {
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    .nav_menu {
+      gap: 15px;
+
+      a {
+        font-size: 18px;
+      }
+    }
+
+    .language {
+      display: none;
+      /* Hide phone number on very small screens */
+    }
+  }
+}
+
+/* Hamburger icon styles */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 25px;
+  height: 20px;
+  cursor: pointer;
+
+  .line {
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .line1.active {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .line2.active {
+    opacity: 0;
+  }
+
+  .line3.active {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+}
+
+/* Nav menu responsive */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+    /* hamburger ko‘rinadi */
+  }
+
+  .nav_menu {
+    position: fixed;
+    top: 60px;
+    right: -100%;
+    height: 100vh;
+    width: 200px;
+    background-color: #0c0c0cc4;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 20px;
+    backdrop-filter: blur(1.5px);
+    transition: right 0.3s ease;
+    z-index: 999;
+  }
+
+  .nav_menu.open {
+    right: 0;
+    /* menu paydo bo‘ldi */
+  }
+}

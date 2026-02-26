@@ -1,0 +1,251 @@
+.service-divs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 50px;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 100px !important;
+
+    .service {
+        color: white;
+        background: transparent;
+
+        #Service {
+            font-size: 40px;
+        }
+
+        .texts_service {
+            width: 400px;
+            max-width: 90%;
+            margin: 0 auto;
+            padding-top: 20px;
+            opacity: 1 !important;
+            filter: none !important;
+            mix-blend-mode: normal !important;
+        }
+    }
+
+    .divs_service {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+        padding-top: 50px;
+
+        .nmadur {
+            backdrop-filter: blur(16px);
+            text-align: left;
+            padding: 40px 30px 40px;
+            color: white;
+            width: 500px;
+            min-height: 220px;
+            background: rgba(2, 0, 0, 0.253);
+            border-radius: 20px;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: visible;
+            border: none;
+            &:hover{
+                box-shadow: 0 0 40px rgba(76, 122, 211, 0.5), inset 0 0 30px rgba(76, 122, 211, 0.15);
+            }
+            &::before,
+            &::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                border: 1.5px solid rgba(255, 255, 255, 0.1);
+                border-radius: 20px;
+                transition: all 0.35s ease;
+                pointer-events: none;
+            }
+
+            &::before {
+                left: 0;
+                right: calc(50% + 36px);
+                border-right: none;
+                border-top-right-radius: 0;
+                border-bottom-right-radius: 20px;
+            }
+
+            &::after {
+                right: 0;
+                left: calc(50% + 36px);
+                border-left: none;
+                border-top-left-radius: 0;
+                border-bottom-left-radius: 20px;
+            }
+
+            .card_icon {
+                position: absolute;
+                top: -22px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 56px;
+                height: 56px;
+                background: linear-gradient(145deg, #1a1a2e, #16213e);
+                border: 1.5px solid rgba(255, 255, 255, 0.12);
+                border-radius: 16px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow:
+                    0 4px 15px rgba(0, 0, 0, 0.4),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+                transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+                z-index: 2;
+
+                svg {
+                    width: 26px;
+                    height: 26px;
+                    opacity: 0.75;
+                    transition: all 0.35s ease;
+                }
+            }
+
+            .web {
+                color: rgba(255, 255, 255, 0.9) !important;
+                font-size: 22px !important;
+                font-weight: 600;
+                margin-bottom: 10px;
+                margin-top: 18px;
+                letter-spacing: -0.3px;
+                transition: color 0.3s ease;
+            }
+
+            p {
+                font-size: 12.5px;
+                width: 270px;
+                color: rgba(255, 255, 255, 0.4);
+                line-height: 1.7;
+                transition: color 0.3s ease;
+            }
+
+            #korinmas {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                color: rgba(255, 255, 255, 0.5);
+                margin-top: 20px;
+                opacity: 0;
+                font-size: 12px;
+                letter-spacing: 0.3px;
+                transition: all 0.3s ease;
+            }
+
+            .box_shadow {
+                width: 1px;
+                height: 1px;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                border-radius: 50%;
+                background: transparent;
+                box-shadow: 0 0 0 0 rgba(80, 140, 220, 0);
+                opacity: 0;
+                transition: all 0.5s ease;
+                pointer-events: none;
+            }
+
+            &:hover {
+                cursor: pointer;
+                background: rgba(255, 255, 255, 0.035);
+                transform: translateY(-4px);
+
+                &::before,
+                &::after {
+                    border-color: rgba(80, 160, 240, 0.35);
+                }
+
+                .card_icon {
+                    background: linear-gradient(145deg, #1e3a5f, #0f2a4a);
+                    border-color: rgba(80, 160, 240, 0.4);
+                    box-shadow:
+                        0 0 0 4px rgba(60, 130, 220, 0.12),
+                        0 8px 25px rgba(40, 100, 200, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+                    svg {
+                        opacity: 1;
+                        filter: drop-shadow(0 0 6px rgba(100, 180, 255, 0.6));
+                    }
+                }
+
+                .web {
+                    color: white !important;
+                }
+
+                p {
+                    color: rgba(255, 255, 255, 0.6);
+                }
+
+                .box_shadow {
+                    opacity: 1;
+                    box-shadow: 0 0 80px 60px rgba(40, 100, 220, 0.07);
+                }
+
+                #korinmas {
+                    transform: translateY(-6px);
+                    opacity: 1;
+                    color: rgba(120, 190, 255, 0.85);
+                }
+            }
+        }
+    }
+
+    @media (max-width: 1024px) {
+        padding: 40px 20px;
+        .service #Service { font-size: 36px; }
+        .divs_service .nmadur {
+            width: 45%;
+            min-width: 300px;
+            padding: 40px 20px 30px;
+            p { width: 100%; }
+        }
+    }
+
+    @media (max-width: 768px) {
+        padding: 30px 15px;
+        .service {
+            #Service { font-size: 32px; }
+            .texts_service { font-size: 14px; }
+        }
+        .divs_service {
+            gap: 30px;
+            .nmadur {
+                width: 100%;
+                min-height: 200px;
+                padding: 40px 20px 25px;
+                .web { font-size: 20px !important; }
+                p    { font-size: 11.5px; }
+                #korinmas { margin-top: 15px; }
+            }
+        }
+    }
+
+    @media (max-width: 480px) {
+        .service {
+            #Service { font-size: 28px; }
+            .texts_service { font-size: 12px; }
+        }
+        .divs_service .nmadur {
+            padding: 40px 15px 20px;
+            min-height: 180px;
+            width: 300px;
+            .web { font-size: 19px !important; }
+            .card_icon {
+                width: 48px;
+                height: 48px;
+                top: -18px;
+                border-radius: 13px;
+                svg { width: 22px; height: 22px; }
+            }
+            &::before { right: calc(50% + 32px); }
+            &::after  { left:  calc(50% + 32px); }
+        }
+    }
+}

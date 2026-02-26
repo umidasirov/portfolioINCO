@@ -1,0 +1,101 @@
+.blog {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-image: url('../imgs/Section (1).png'); // Orqa fonda rasim
+    background-size: cover; // Rasimni butun ekranga moslashtirish
+    background-position: center; // Rasimni markazga joylashtirish
+    background-repeat: no-repeat; // Rasimni takrorlamaslik
+    background-color: black;
+    padding-top: 100px;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+
+    .blog_texts {
+        text-align: center;
+        h1 {
+            color: white;
+        }
+        p {
+            color: #FFFFFFCC;
+        }
+    }
+
+    .blog_content {
+        position: relative;
+        z-index: 2; // Orqa fondagi rasimdan ustun chiqish uchun
+        padding: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        color: white;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+
+        .blog_divs {
+            position: relative;
+            z-index: 3; // Orqa fondagi rasimdan ustun chiqish uchun
+            margin-top: 20px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            width: 370px;
+            backdrop-filter: blur(10px);
+            padding-top: 30px;
+            transition: 0.3s;
+            border-radius: 10px; // Divning chegaralarini yumaloq qilish
+            overflow: hidden; // Ichidagi kontent chetga chiqib ketmasligi uchun
+
+            img {
+                max-width: 370px;
+                height: auto;
+            }
+
+            .blog_divs_text {
+                display: flex;
+                flex-direction: column;
+                row-gap: 15px;
+                border: 1px solid rgba(128, 128, 128, 0.244);
+                padding: 20px;
+                border-radius: 0 0 10px 10px;
+                transition: 0.3s;
+                overflow: hidden; // Ichidagi kontent chetga chiqib ketmasligi uchun
+
+                .box_shadow {
+                    width: 20px;
+                    height: 20px;
+                    background-color: white;
+                    filter: blur(50px);
+                    position: absolute;
+                    bottom: -70px;
+                    left: 45%;
+                    box-shadow: 0 0 50px 50px rgb(180, 179, 179);
+                    border-radius: 100px;
+                    opacity: 0;
+                    transition: 0.3s;
+                }
+
+                p {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+            }
+
+            &:hover {
+                cursor: pointer;
+
+                .blog_divs_text {
+                    .blue {
+                        color: #2D6AAB;
+                    }
+
+                    .box_shadow {
+                        opacity: 1;
+                    }
+                }
+            }
+        }
+    }
+}

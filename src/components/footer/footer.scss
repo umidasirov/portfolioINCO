@@ -1,0 +1,260 @@
+.footer-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 100px 8% 40px;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    background: #050505;
+    overflow: hidden;
+    #bg-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.3;
+        z-index: 0;
+    }
+
+    section,
+    div {
+        position: relative;
+        z-index: 1;
+    }
+
+    .footer-hero {
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 50px;
+        margin-bottom: 120px;
+
+        .hero-left {
+            flex: 1.2;
+
+            h1 {
+                font-size: clamp(3rem, 7vw, 5.5rem);
+                line-height: 1;
+                font-weight: 500;
+                margin: 0;
+            }
+        }
+
+        .hero-right {
+            flex: 0.8;
+            max-width: 450px;
+
+            p {
+                color: #ccc;
+                margin-bottom: 30px;
+                line-height: 1.6;
+            }
+
+            .footer-form {
+                background: rgba(255, 255, 255, 0.03);
+                backdrop-filter: blur(10px);
+                padding: 25px;
+                border-radius: 24px;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+
+                .input-group {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px;
+                    margin-bottom: 10px;
+                }
+
+                input,
+                textarea {
+                    width: 100%;
+                    background: transparent;
+                    border: 1px solid #2d6aab4b;
+                    padding: 12px;
+                    border-radius: 6px;
+                    color: white;
+                    outline: none;
+
+                    &:focus {
+                        border-color: #2D6AAB;
+                    }
+                }
+
+                textarea {
+                    height: 80px;
+                    margin-bottom: 15px;
+                    resize: none;
+                }
+
+                button {
+                    width: 100%;
+                    padding: 14px;
+                    background: #2D6AAB; // Rasm dagi tugma rangi
+                    color: #fff;
+                    border: none;
+                    border-radius: 12px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    font-size: 14px;
+                    transition: 0.3s ease;
+
+                    &:hover {
+                        box-shadow: 0 8px 28px rgba(45, 125, 210, 0.45);
+                        transform: translateY(-2px);
+                    }
+                }
+                .form-status{
+                    .success{
+                        width: 100%;
+                        padding: 3px;
+                        background: green;
+                        border-radius: 10px;
+                        color: white;
+                    }
+                    .error{
+                        width: 100%;
+                        padding: 3px;
+                        background: red;
+                        border-radius: 10px;
+                        color: white;
+                    }
+                    .validation{
+                        width: 100%;
+                        padding: 3px;
+                        background: yellow;
+                        border-radius: 10px;
+                        color: black;
+                    }
+                }
+            }
+        }
+    }
+
+    // Grid ko'rinishidagi linklar
+    .footer-main-content {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+        gap: 40px;
+        margin-top: auto;
+        padding-bottom: 30px;
+
+        .grid-col {
+            h3 {
+                font-size: 13px;
+                letter-spacing: 2px;
+                margin-bottom: 25px;
+                color: #fff;
+                text-transform: uppercase;
+            }
+
+            a,
+            .brand-desc,
+            .address-text,
+            .address-email {
+                color: #888;
+                text-decoration: none;
+                display: block;
+                margin-bottom: 12px;
+                font-size: 14px;
+                line-height: 1.6;
+                transition: 0.3s;
+            }
+
+            a:hover {
+                color: #fff;
+            }
+
+            .address-email {
+                margin-top: 15px;
+                color: #fff; // Email ajralib turishi uchun
+            }
+        }
+
+        .brand-col {
+            .logo h1 {
+                font-size: 2.2rem;
+                margin-bottom: 5px;
+
+                span {
+                    color: #2D6AAB;
+                }
+            }
+
+            .brand-desc {
+                margin-bottom: 15px;
+                max-width: 250px;
+            }
+
+            // Social iconlar stili
+            .social-icons-row {
+                display: flex;
+                gap: 12px;
+                margin-top: 20px;
+
+                .social-icon-circle {
+                    background: rgba(255, 255, 255, 0.03);
+                    backdrop-filter: blur(10px);
+                    padding: 25px;
+                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    width: 36px;
+                    height: 36px;
+                    color: #2D6AAB; // Qora icon
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 14px;
+                    transition: all 0.3s ease;
+
+                    &:hover {
+                        background: #2D6AAB;
+                        color: #fff;
+                        // transform: translateY(-3px);
+                    }
+                }
+            }
+        }
+    }
+
+    .footer-bottom {
+        hr {
+            border: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .bottom-flex {
+            text-align: center;
+            font-size: 12px;
+            color: #444;
+        }
+    }
+}
+
+@media (max-width: 992px) {
+    .footer-container {
+        padding: 60px 5%;
+        .footer-hero {
+            .input-group{
+                display: flex !important;
+                flex-direction: column !important;
+
+            }
+            .hero-left h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        .footer-main-content {
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+    }
+}
+.footer-container.a{
+        min-height: unset !important;
+ }

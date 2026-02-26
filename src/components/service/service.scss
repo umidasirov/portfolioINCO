@@ -1,0 +1,37 @@
+.service {
+    background-color: black;
+    padding-top: 25px;
+    position: relative;                // For absolute positioning of the image
+    // min-height: 100vh;                 // Ensures background covers at least full viewport
+
+    img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;              // Cover the area without distortion
+        z-index: 0;                     // Behind content
+    }
+
+    // Make sure content stays above the image
+    > *:not(img) {
+        position: relative;
+        z-index: 1;
+    }
+
+    // Tablet (max-width: 1024px)
+    @media (max-width: 1024px) {
+        padding-top: 20px;
+    }
+
+    // Mobile (max-width: 768px)
+    @media (max-width: 768px) {
+        padding-top: 15px;
+    }
+
+    // Small mobile (max-width: 480px)
+    @media (max-width: 480px) {
+        padding-top: 10px;
+    }
+}
